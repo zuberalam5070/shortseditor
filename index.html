@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gyan Wali Baaten - Direct Export Shorts Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Mukta:wght@600;800&family=Noto+Sans+Devanagari:wght@600;800&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      gap: 24px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 9:16 Preview Frame */
+    .shorts-frame {
+      width: 360px;
+      height: 640px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    /* Backgrounds */
+    .bg-sky { background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 50%, #e0f2fe 100%); color: #0f172a; }
+    .bg-dark { background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); color: #f8fafc; }
+    .bg-paper { background: linear-gradient(180deg, #fefce8 0%, #fef9c3 55%, #fefce8 100%); color: #422006; }
+    .bg-mint { background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 50%, #dcfce7 100%); color: #064e3b; }
+    .bg-sunset { background: linear-gradient(180deg, #ffedd5 0%, #fff7ed 50%, #fee2e2 100%); color: #7c2d12; }
+    .bg-royal { background: linear-gradient(180deg, #3b0764 0%, #581c87 55%, #1e1b4b 100%); color: #f3e8ff; }
+
+    .header {
+      margin-top: 38px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      text-align: center;
+      padding: 12px 10px;
+      font-size: 19px;
+      font-weight: 800;
+      border-top: 2px solid rgba(15, 23, 42, 0.12);
+      border-bottom: 2px solid rgba(15, 23, 42, 0.14);
+      z-index: 5;
+    }
+    .bg-dark .header, .bg-royal .header {
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+    }
+
+    .stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* HOOK SCENE */
+    .hook-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      transition: opacity 0.3s ease;
+    }
+    .hook-scene.hidden { opacity: 0; pointer-events: none; }
+    .hook-pair { display: flex; gap: 10px; width: 100%; }
+    .hook-card { flex: 1; text-align: center; transition: opacity 0.25s ease; }
+    .hook-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .sketch-wrap {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      border: 3px solid currentColor;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+    }
+    .sketch-wrap img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 100% 0 0); }
+
+    /* Writing box */
+    .write-area {
+      position: relative;
+      width: 100%;
+      margin-top: 16px;
+      min-height: 85px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.92);
+      color: #0f172a;
+      border: 2px solid #0284c7;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    /* FOCUS SCENE */
+    .focus-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .focus-scene.active { opacity: 1; }
+    .focus-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .focus-img-box {
+      width: 245px;
+      height: 215px;
+      border-radius: 16px;
+      border: 4px solid #0284c7;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+    }
+    .focus-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Hand Marker on Writing */
+    .typing-cursor { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: bottom; }
+    .hand-follower {
+      position: absolute;
+      left: -6px;
+      top: -2px;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      z-index: 30;
+      filter: drop-shadow(2px 5px 6px rgba(0,0,0,0.35));
+      animation: handWiggle 0.25s infinite alternate ease-in-out;
+    }
+    @keyframes handWiggle {
+      from { transform: rotate(-4deg) translateY(0); }
+      to { transform: rotate(3deg) translateY(-3px); }
+    }
+
+    /* OUTRO */
+    .outro-scene {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 40;
+    }
+    .outro-scene.active { opacity: 1; }
+    .outro-logo {
+      width: 76px;
+      height: 76px;
+      background: #ff0000;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .sub-btn {
+      margin-top: 16px;
+      background: #ff0000;
+      color: #fff;
+      padding: 11px 26px;
+      border-radius: 30px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 10px;
+      background: rgba(255,255,255,0.96);
+      color: #334155;
+      border-top: 1.5px solid rgba(15, 23, 42, 0.12);
+      font-weight: 800;
+      font-size: 14px;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+    }
+    .yt-icon { background: #ff0000; color: #fff; padding: 2px 7px; border-radius: 4px; font-size: 10px; }
+
+    /* TIMELINE BAR */
+    .timeline-box {
+      width: 360px;
+      background: #1e293b;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timeline-controls { display: flex; align-items: center; gap: 8px; }
+    .timeline-controls input[type="range"] { flex: 1; cursor: pointer; }
+    .time-label { font-size: 12px; font-weight: 700; color: #38bdf8; min-width: 78px; text-align: right; }
+
+    .export-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: #34d399;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    /* Editor Panel */
+    .editor-panel {
+      width: 440px;
+      background: #1e293b;
+      padding: 16px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 760px;
+      overflow-y: auto;
+    }
+    .editor-panel h2 { margin: 0 0 4px; font-size: 18px; color: #38bdf8; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label { font-size: 11px; color: #cbd5e1; font-weight: 600; }
+    input[type="text"], input[type="number"], textarea, select, input[type="file"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    textarea { resize: vertical; min-height: 36px; }
+    .pt-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .pt-row { display: grid; grid-template-columns: 1fr 62px 62px; gap: 6px; align-items: end; }
+    .btn { padding: 9px 12px; font-size: 13px; font-weight: 800; border: none; border-radius: 8px; cursor: pointer; color: #fff; }
+    .btn-play { background: #ef4444; }
+    .btn-pause { background: #f59e0b; }
+    .btn-dl { background: #10b981; }
+    .btn-dl:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .hint { font-size: 11px; color: #94a3b8; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT COLUMN: PREVIEW + TIMELINE -->
+  <div class="left-col">
+    <div class="shorts-frame bg-sky" id="shortsFrame">
+      <div class="header" id="topHeader">दोनों में क्या अंतर होता हैं? 🤔</div>
+
+      <div class="stage">
+        <!-- HOOK SCENE -->
+        <div class="hook-scene" id="hookScene">
+          <div class="hook-pair">
+            <div class="hook-card" id="hookCard1">
+              <h3 id="hookTitle1">भूकंप</h3>
+              <div class="sketch-wrap"><img id="hookImg1" src="https://placehold.co/300x300/b45309/ffffff?text=Topic+1" alt=""></div>
+            </div>
+            <div class="hook-card" id="hookCard2">
+              <h3 id="hookTitle2">सुनामी</h3>
+              <div class="sketch-wrap"><img id="hookImg2" src="https://placehold.co/300x300/0284c7/ffffff?text=Topic+2" alt=""></div>
+            </div>
+          </div>
+          <div class="write-area" id="hookWriteArea"></div>
+        </div>
+
+        <!-- FOCUS SCENE -->
+        <div class="focus-scene" id="focusScene">
+          <div class="focus-badge" id="focusBadge">भूकंप</div>
+          <div class="focus-img-box"><img id="focusImg" src="" alt=""></div>
+          <div class="write-area" id="focusWriteArea"></div>
+        </div>
+
+        <!-- SUBSCRIBE OUTRO -->
+        <div class="outro-scene" id="outroScene">
+          <div class="outro-logo">▶</div>
+          <h2 style="margin:0 0 6px;">Gyan Wali Baaten</h2>
+          <p style="margin:0;color:#cbd5e1;font-size:14px;">ऐसी ही और जानकारी के लिए सब्सक्राइब करें!</p>
+          <div class="sub-btn">🔔 SUBSCRIBE</div>
+        </div>
+      </div>
+
+      <div class="footer"><span class="yt-icon">▶</span><span>Gyan Wali Baaten</span></div>
+    </div>
+
+    <!-- TIMELINE + DIRECT EXPORT -->
+    <div class="timeline-box">
+      <div class="timeline-controls">
+        <button class="btn btn-play btn-sm" onclick="togglePlay()" id="playPauseBtn">▶ Play</button>
+        <input type="range" id="seekBar" min="0" max="25.5" step="0.1" value="0" oninput="onSeek(this.value)">
+        <span class="time-label" id="timeLabel">0.0 / 25.5s</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <select id="exportRes" style="width:118px;margin:0;">
+          <option value="1080x1920">1080p HD</option>
+          <option value="720x1280" selected>720p Fast</option>
+        </select>
+        <button class="btn btn-pause btn-sm" onclick="resetVideo()">↺</button>
+        <button class="btn btn-dl btn-sm" style="flex:1;" id="dlBtn" onclick="directDownloadVideo()">⬇ Direct Download</button>
+      </div>
+      <div class="export-status" id="exportStatus"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: EDITOR -->
+  <div class="editor-panel">
+    <h2>🎬 Gyan Wali Baaten Studio</h2>
+
+    <div class="row-2">
+      <div>
+        <label>Background Theme</label>
+        <select id="bgSelect" onchange="document.getElementById('shortsFrame').className='shorts-frame '+this.value">
+          <option value="bg-sky">Light Sky</option>
+          <option value="bg-paper">Warm Paper</option>
+          <option value="bg-mint">Mint Fresh</option>
+          <option value="bg-sunset">Sunset Glow</option>
+          <option value="bg-dark">Dark Neon</option>
+          <option value="bg-royal">Royal Purple</option>
+        </select>
+      </div>
+      <div>
+        <label>Devanagari Font Style</label>
+        <select id="fontSelect" onchange="document.getElementById('shortsFrame').style.fontFamily=this.value">
+          <option value="'Noto Sans Devanagari', sans-serif">Noto Sans Devanagari</option>
+          <option value="'Kalam', cursive">Kalam (Handwriting)</option>
+          <option value="'Yatra One', system-ui">Yatra One (Bold Stylish)</option>
+          <option value="'Tiro Devanagari Hindi', serif">Tiro Devanagari (Classic)</option>
+          <option value="'Mukta', sans-serif">Mukta (Clean Shorts)</option>
+          <option value="'Rozha One', serif">Rozha One (Headline)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label>Single Photo Reveal Style</label>
+        <select id="revealDir">
+          <option value="ltr">Left to Right (→)</option>
+          <option value="ttb">Up to Down (↓)</option>
+        </select>
+      </div>
+      <div>
+        <label>Subscribe Outro (Last Secs)</label>
+        <input type="number" id="outroDur" value="3" min="1" max="10" step="0.5" onchange="refreshDuration()">
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label>Voiceover Audio (.mp3 / .wav)</label>
+        <input type="file" accept="audio/*" onchange="loadAudio(this)">
+      </div>
+      <div>
+        <label>Custom Hand PNG (optional)</label>
+        <input type="file" accept="image/*" onchange="loadHandImg(this)">
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div><label>Topic 1 Name</label><input type="text" id="t1Name" value="भूकंप"></div>
+      <div><label>Topic 2 Name</label><input type="text" id="t2Name" value="सुनामी"></div>
+    </div>
+    <div class="row-2">
+      <div><label>Topic 1 Photo</label><input type="file" accept="image/*" onchange="loadPhoto(this, 1)"></div>
+      <div><label>Topic 2 Photo</label><input type="file" accept="image/*" onchange="loadPhoto(this, 2)"></div>
+    </div>
+
+    <div>
+      <label>Top Heading</label>
+      <input type="text" id="headingInput" value="दोनों में क्या अंतर होता हैं? 🤔" oninput="document.getElementById('topHeader').innerText=this.value">
+    </div>
+
+    <div class="pt-card">
+      <div class="pt-row">
+        <div>
+          <label>Hook Script</label>
+          <textarea id="hookText">एक है भूकंप, एक है सुनामी, आखिर दोनों में फर्क क्या है?</textarea>
+        </div>
+        <div><label>Start(s)</label><input type="number" id="hookStart" value="0" step="0.5"></div>
+        <div><label>End(s)</label><input type="number" id="hookEnd" value="4.5" step="0.5" onchange="refreshDuration()"></div>
+      </div>
+    </div>
+
+    <p class="hint">Har point ka exact Start/End second daalein (khaali point skip hoga):</p>
+    <div id="pointsContainer" style="display:flex;flex-direction:column;gap:6px;"></div>
+  </div>
+
+  <!-- Hidden Export Canvas -->
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+  <audio id="voiceAudio" crossorigin="anonymous"></audio>
+
+  <script>
+    const THEMES = {
+      "bg-sky":    { c1: "#e0f2fe", c2: "#ffffff", c3: "#e0f2fe", text: "#0f172a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#0f172a" },
+      "bg-dark":   { c1: "#0f172a", c2: "#1e293b", c3: "#0f172a", text: "#f8fafc", hdrBg: "rgba(15,23,42,0.85)", hdrText: "#f8fafc" },
+      "bg-paper":  { c1: "#fefce8", c2: "#fef9c3", c3: "#fefce8", text: "#422006", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#422006" },
+      "bg-mint":   { c1: "#dcfce7", c2: "#f0fdf4", c3: "#dcfce7", text: "#064e3b", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#064e3b" },
+      "bg-sunset": { c1: "#ffedd5", c2: "#fff7ed", c3: "#fee2e2", text: "#7c2d12", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#7c2d12" },
+      "bg-royal":  { c1: "#3b0764", c2: "#581c87", c3: "#1e1b4b", text: "#f3e8ff", hdrBg: "rgba(15,23,42,0.85)", hdrText: "#f8fafc" }
+    };
+
+    const defaultHandSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <polygon points="4,4 16,9 9,18" fill="#111827"/>
+      <rect x="11" y="11" width="54" height="11" rx="3" transform="rotate(42 11 11)" fill="#1e293b"/>
+      <path d="M 32 32 C 39 22, 56 24, 62 36 C 75 36, 85 48, 79 64 C 73 78, 59 89, 49 90 C 35 91, 25 76, 29 60 C 31 49, 25 42, 32 32 Z"
+            fill="#f1c27d" stroke="#8d5524" stroke-width="2.5"/>
+      <path d="M 54 82 L 98 118 L 114 96 L 72 64 Z" fill="#1d4ed8"/>
+    </svg>`;
+    const defaultHandImg = new Image();
+    defaultHandImg.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(defaultHandSvg);
+
+    let img1Src = "https://placehold.co/300x300/b45309/ffffff?text=Bhukamp";
+    let img2Src = "https://placehold.co/300x300/0284c7/ffffff?text=Tsunami";
+    let img1Obj = new Image(), img2Obj = new Image(), customHandObj = null;
+    img1Obj.crossOrigin = "anonymous"; img2Obj.crossOrigin = "anonymous";
+    img1Obj.src = img1Src; img2Obj.src = img2Src;
+
+    let customHandSrc = null;
+    let isPlaying = false;
+    let isExporting = false;
+    let currentTimeSec = 0;
+    let totalDurationSec = 25.5;
+    let lastFrameTime = null;
+    let rafId = null;
+
+    let exportAudioCtx = null;
+    let exportAudioDest = null;
+
+    const audio = document.getElementById("voiceAudio");
+    const seekBar = document.getElementById("seekBar");
+    const timeLabel = document.getElementById("timeLabel");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    const defaults = [
+      { txt: "भूकंप तब आता है जब जमीन के नीचे की प्लेटें टकराती हैं।", s: 4.5, e: 9.0 },
+      { txt: "सुनामी समुद्र के अंदर उठने वाली ऊंची लहरें हैं।", s: 9.0, e: 13.5 },
+      { txt: "भूकंप से जमीन हिलती है और इमारतों को नुकसान होता है।", s: 13.5, e: 18.0 },
+      { txt: "सुनामी अक्सर समुद्र के नीचे आए भूकंप से पैदा होती है।", s: 18.0, e: 22.5 },
+      { txt: "", s: 22.5, e: 26 }, { txt: "", s: 26, e: 30 },
+      { txt: "", s: 30, e: 34 },   { txt: "", s: 34, e: 38 },
+      { txt: "", s: 38, e: 42 },   { txt: "", s: 42, e: 46 }
+    ];
+
+    const pc = document.getElementById("pointsContainer");
+    defaults.forEach((d, idx) => {
+      const i = idx + 1;
+      const who = (i % 2 === 1) ? "Topic 1" : "Topic 2";
+      pc.innerHTML += `
+        <div class="pt-card">
+          <div class="pt-row">
+            <div><label>Point ${i} (${who})</label><textarea id="p${i}Text">${d.txt}</textarea></div>
+            <div><label>Start(s)</label><input type="number" id="p${i}Start" value="${d.s}" step="0.5"></div>
+            <div><label>End(s)</label><input type="number" id="p${i}End" value="${d.e}" step="0.5" onchange="refreshDuration()"></div>
+          </div>
+        </div>`;
+    });
+
+    function getHandMarkup() {
+      if (customHandSrc) return `<img class="hand-follower" src="${customHandSrc}" alt="">`;
+      return `
+        <svg class="hand-follower" viewBox="0 0 120 120">
+          <polygon points="4,4 16,9 9,18" fill="#111827"/>
+          <rect x="11" y="11" width="54" height="11" rx="3" transform="rotate(42 11 11)" fill="#1e293b"/>
+          <path d="M 32 32 C 39 22, 56 24, 62 36 C 75 36, 85 48, 79 64 C 73 78, 59 89, 49 90 C 35 91, 25 76, 29 60 C 31 49, 25 42, 32 32 Z"
+                fill="#f1c27d" stroke="#8d5524" stroke-width="2.5"/>
+          <path d="M 54 82 L 98 118 L 114 96 L 72 64 Z" fill="#1d4ed8"/>
+        </svg>`;
+    }
+
+    function loadPhoto(input, num) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const im = new Image();
+          im.src = e.target.result;
+          if (num === 1) { img1Src = e.target.result; img1Obj = im; }
+          else { img2Src = e.target.result; img2Obj = im; }
+          im.onload = () => renderAtTime(currentTimeSec);
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function loadHandImg(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          customHandSrc = e.target.result;
+          customHandObj = new Image();
+          customHandObj.src = customHandSrc;
+          renderAtTime(currentTimeSec);
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function loadAudio(input) {
+      if (input.files && input.files[0]) {
+        audio.src = URL.createObjectURL(input.files[0]);
+        audio.onloadedmetadata = () => refreshDuration();
+      }
+    }
+
+    function calcTotalDuration() {
+      const outroDur = parseFloat(document.getElementById("outroDur").value) || 3;
+      let maxPointEnd = parseFloat(document.getElementById("hookEnd").value) || 4.5;
+      for (let i = 1; i <= 10; i++) {
+        const t = document.getElementById(`p${i}Text`).value.trim();
+        const e = parseFloat(document.getElementById(`p${i}End`).value) || 0;
+        if (t && e > maxPointEnd) maxPointEnd = e;
+      }
+      if (audio.src && audio.duration) return Math.max(audio.duration, maxPointEnd + outroDur);
+      return maxPointEnd + outroDur;
+    }
+
+    function refreshDuration() {
+      totalDurationSec = calcTotalDuration();
+      seekBar.max = totalDurationSec;
+      updateTimeUI();
+    }
+
+    function getRevealedTextWithHand(text, start, end, now) {
+      const clean = text.trim();
+      if (!clean || now < start) return "";
+      if (now >= end) return clean;
+      const progress = (now - start) / Math.max(0.1, end - start);
+      const charCount = Math.max(1, Math.floor(clean.length * progress));
+      return `${clean.slice(0, charCount)}<span class="typing-cursor">${getHandMarkup()}</span>`;
+    }
+
+    function getClipPath(progress, dir) {
+      const pct = Math.max(0, Math.min(1, progress));
+      return dir === "ttb" ? `inset(0 0 ${(1 - pct) * 100}% 0)` : `inset(0 ${(1 - pct) * 100}% 0 0)`;
+    }
+
+    function getSceneState(t) {
+      const hStart = parseFloat(document.getElementById("hookStart").value) || 0;
+      const hEnd = parseFloat(document.getElementById("hookEnd").value) || 4.5;
+      const outroDur = parseFloat(document.getElementById("outroDur").value) || 3;
+      const outroStart = Math.max(hEnd, totalDurationSec - outroDur);
+
+      if (t >= outroStart) return { type: "outro" };
+      if (t < hEnd) return { type: "hook", hStart, hEnd, hText: document.getElementById("hookText").value };
+
+      let activePoint = null, lastPoint = null;
+      for (let i = 1; i <= 10; i++) {
+        const txt = document.getElementById(`p${i}Text`).value.trim();
+        const s = parseFloat(document.getElementById(`p${i}Start`).value) || 0;
+        const e = parseFloat(document.getElementById(`p${i}End`).value) || 0;
+        if (!txt) continue;
+        if (t >= s && t < e) { activePoint = { i, txt, s, e, isT1: (i % 2 === 1) }; break; }
+        if (t >= e) lastPoint = { i, txt, s, e, isT1: (i % 2 === 1) };
+      }
+      return { type: "focus", pt: activePoint || lastPoint };
+    }
+
+    function renderAtTime(t) {
+      const t1 = document.getElementById("t1Name").value;
+      const t2 = document.getElementById("t2Name").value;
+      const revealDir = document.getElementById("revealDir").value;
+
+      document.getElementById("hookTitle1").innerText = t1;
+      document.getElementById("hookTitle2").innerText = t2;
+      const hookImg1 = document.getElementById("hookImg1");
+      const hookImg2 = document.getElementById("hookImg2");
+      hookImg1.src = img1Src;
+      hookImg2.src = img2Src;
+
+      const hookScene = document.getElementById("hookScene");
+      const hookWriteArea = document.getElementById("hookWriteArea");
+      const focusScene = document.getElementById("focusScene");
+      const focusBadge = document.getElementById("focusBadge");
+      const focusImg = document.getElementById("focusImg");
+      const focusWriteArea = document.getElementById("focusWriteArea");
+      const outroScene = document.getElementById("outroScene");
+
+      const state = getSceneState(t);
+
+      if (state.type === "outro") {
+        hookScene.classList.add("hidden");
+        focusScene.classList.remove("active");
+        outroScene.classList.add("active");
+        return;
+      }
+
+      if (state.type === "hook") {
+        hookScene.classList.remove("hidden");
+        focusScene.classList.remove("active");
+        outroScene.classList.remove("active");
+
+        const p1 = Math.max(0, Math.min(1, (t - state.hStart) / 1.0));
+        const p2 = Math.max(0, Math.min(1, (t - (state.hStart + 1.0)) / 1.0));
+
+        document.getElementById("hookCard1").style.opacity = p1 > 0 ? 1 : 0.15;
+        document.getElementById("hookCard2").style.opacity = p2 > 0 ? 1 : 0.15;
+        hookImg1.style.clipPath = getClipPath(p1, "ltr");
+        hookImg2.style.clipPath = getClipPath(p2, "ltr");
+        hookWriteArea.innerHTML = getRevealedTextWithHand(state.hText, state.hStart, state.hEnd, t);
+        return;
+      }
+
+      if (state.pt) {
+        const pt = state.pt;
+        hookScene.classList.add("hidden");
+        outroScene.classList.remove("active");
+        focusScene.classList.add("active");
+        focusBadge.innerText = pt.isT1 ? t1 : t2;
+        focusBadge.style.background = pt.isT1 ? "#b45309" : "#0284c7";
+        focusImg.src = pt.isT1 ? img1Src : img2Src;
+
+        const imgProg = Math.max(0, Math.min(1, (t - pt.s) / 1.1));
+        focusImg.style.clipPath = getClipPath(imgProg, revealDir);
+
+        focusWriteArea.innerHTML = getRevealedTextWithHand(pt.txt, pt.s, pt.e, t);
+      }
+    }
+
+    function updateTimeUI() {
+      seekBar.value = currentTimeSec;
+      timeLabel.innerText = `${currentTimeSec.toFixed(1)} / ${totalDurationSec.toFixed(1)}s`;
+    }
+
+    function loop(now) {
+      if (!isPlaying) return;
+      if (lastFrameTime === null) lastFrameTime = now;
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      if (audio.src && !audio.paused && !audio.ended) currentTimeSec = audio.currentTime;
+      else currentTimeSec += dt;
+
+      if (currentTimeSec >= totalDurationSec) {
+        currentTimeSec = totalDurationSec;
+        renderAtTime(currentTimeSec);
+        updateTimeUI();
+        pauseVideo();
+        return;
+      }
+      renderAtTime(currentTimeSec);
+      updateTimeUI();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function togglePlay() { isPlaying ? pauseVideo() : playVideo(); }
+    function playVideo() {
+      if (isExporting) return;
+      refreshDuration();
+      if (currentTimeSec >= totalDurationSec) currentTimeSec = 0;
+      isPlaying = true;
+      lastFrameTime = null;
+      playPauseBtn.innerText = "⏸ Pause";
+      if (audio.src) { audio.currentTime = currentTimeSec; audio.play().catch(() => {}); }
+      rafId = requestAnimationFrame(loop);
+    }
+    function pauseVideo() {
+      isPlaying = false;
+      playPauseBtn.innerText = "▶ Play";
+      if (rafId) cancelAnimationFrame(rafId);
+      audio.pause();
+    }
+    function resetVideo() {
+      pauseVideo();
+      currentTimeSec = 0;
+      if (audio.src) audio.currentTime = 0;
+      renderAtTime(0);
+      updateTimeUI();
+    }
+    function onSeek(val) {
+      currentTimeSec = parseFloat(val);
+      if (audio.src) audio.currentTime = currentTimeSec;
+      renderAtTime(currentTimeSec);
+      updateTimeUI();
+    }
+
+    /* ============ CANVAS DIRECT RENDER ENGINE ============ */
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawImageCoverClipped(ctx, img, x, y, w, h, prog, dir, r = 12) {
+      if (!img || !img.complete || img.naturalWidth === 0 || prog <= 0) return;
+      ctx.save();
+      drawRoundRect(ctx, x, y, w, h, r);
+      ctx.clip();
+
+      ctx.beginPath();
+      if (dir === "ttb") ctx.rect(x, y, w, h * prog);
+      else ctx.rect(x, y, w * prog, h);
+      ctx.clip();
+
+      const ir = img.naturalWidth / img.naturalHeight;
+      const br = w / h;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (ir > br) { sw = img.naturalHeight * br; sx = (img.naturalWidth - sw) / 2; }
+      else { sh = img.naturalWidth / br; sy = (img.naturalHeight - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      ctx.restore();
+    }
+
+    function drawHandAt(ctx, x, y, s, isWriting) {
+      if (!isWriting) return;
+      const hand = (customHandObj && customHandObj.complete && customHandObj.naturalWidth > 0)
+        ? customHandObj
+        : defaultHandImg;
+      if (!hand.complete || hand.naturalWidth === 0) return;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.35)";
+      ctx.shadowBlur = 8 * s;
+      ctx.shadowOffsetX = 2 * s;
+      ctx.shadowOffsetY = 5 * s;
+      ctx.drawImage(hand, x - 4 * s, y + 2 * s, 68 * s, 68 * s);
+      ctx.restore();
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxW, lineH, s, showHand = false) {
+      if (!text) return;
+      const words = text.split(" ");
+      let line = "", cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > maxW && i > 0) {
+          ctx.fillText(line.trim(), x, cy);
+          line = words[i] + " ";
+          cy += lineH;
+        } else {
+          line = test;
+        }
+      }
+      const lastLine = line.trim();
+      ctx.fillText(lastLine, x, cy);
+
+      if (showHand && s) {
+        const endX = x + ctx.measureText(lastLine).width;
+        const endY = cy;
+        drawHandAt(ctx, endX, endY, s, true);
+      }
+    }
+
+    function drawFrameToCanvas(ctx, W, H, t) {
+      const s = W / 360;
+      const theme = THEMES[document.getElementById("bgSelect").value] || THEMES["bg-sky"];
+      const fontFam = document.getElementById("fontSelect").value;
+      const t1 = document.getElementById("t1Name").value;
+      const t2 = document.getElementById("t2Name").value;
+      const heading = document.getElementById("headingInput").value;
+      const revealDir = document.getElementById("revealDir").value;
+
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, theme.c1);
+      bgGrad.addColorStop(0.5, theme.c2);
+      bgGrad.addColorStop(1, theme.c3);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Header (solid color + borders)
+      ctx.fillStyle = theme.hdrBg;
+      ctx.fillRect(0, 38 * s, W, 52 * s);
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
+      ctx.lineWidth = 2 * s;
+      ctx.beginPath();
+      ctx.moveTo(0, 38 * s); ctx.lineTo(W, 38 * s);
+      ctx.moveTo(0, 90 * s); ctx.lineTo(W, 90 * s);
+      ctx.stroke();
+
+      ctx.fillStyle = theme.hdrText;
+      ctx.font = `800 ${19 * s}px ${fontFam}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(heading, W / 2, 64 * s, W - 20 * s);
+
+      const state = getSceneState(t);
+
+      if (state.type === "outro") {
+        const og = ctx.createLinearGradient(0, 0, W, H);
+        og.addColorStop(0, "#0f172a");
+        og.addColorStop(1, "#1e293b");
+        ctx.fillStyle = og;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "#ff0000";
+        drawRoundRect(ctx, W / 2 - 38 * s, H / 2 - 110 * s, 76 * s, 76 * s, 18 * s);
+        ctx.fill();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${32 * s}px sans-serif`;
+        ctx.fillText("▶", W / 2 + 2 * s, H / 2 - 72 * s);
+
+        ctx.font = `800 ${24 * s}px ${fontFam}`;
+        ctx.fillText("Gyan Wali Baaten", W / 2, H / 2 - 6 * s);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `600 ${14 * s}px ${fontFam}`;
+        ctx.fillText("ऐसी ही और जानकारी के लिए सब्सक्राइब करें!", W / 2, H / 2 + 28 * s);
+
+        ctx.fillStyle = "#ff0000";
+        drawRoundRect(ctx, W / 2 - 86 * s, H / 2 + 54 * s, 172 * s, 44 * s, 22 * s);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${17 * s}px ${fontFam}`;
+        ctx.fillText("🔔 SUBSCRIBE", W / 2, H / 2 + 76 * s);
+      } else if (state.type === "hook") {
+        const p1 = Math.max(0, Math.min(1, (t - state.hStart) / 1.0));
+        const p2 = Math.max(0, Math.min(1, (t - (state.hStart + 1.0)) / 1.0));
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = theme.text;
+        ctx.font = `800 ${15 * s}px ${fontFam}`;
+        ctx.fillText(t1, 94 * s, 182 * s);
+        ctx.fillText(t2, 266 * s, 182 * s);
+
+        const boxW = 160 * s, boxH = 150 * s, by = 196 * s;
+        ctx.fillStyle = "#ffffff";
+        drawRoundRect(ctx, 14 * s, by, boxW, boxH, 12 * s); ctx.fill();
+        drawRoundRect(ctx, 186 * s, by, boxW, boxH, 12 * s); ctx.fill();
+        drawImageCoverClipped(ctx, img1Obj, 14 * s, by, boxW, boxH, p1, "ltr", 12 * s);
+        drawImageCoverClipped(ctx, img2Obj, 186 * s, by, boxW, boxH, p2, "ltr", 12 * s);
+        ctx.strokeStyle = theme.text;
+        ctx.lineWidth = 3 * s;
+        drawRoundRect(ctx, 14 * s, by, boxW, boxH, 12 * s); ctx.stroke();
+        drawRoundRect(ctx, 186 * s, by, boxW, boxH, 12 * s); ctx.stroke();
+
+        const wy = 368 * s, wh = 100 * s;
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        drawRoundRect(ctx, 14 * s, wy, W - 28 * s, wh, 12 * s); ctx.fill();
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 2 * s;
+        ctx.stroke();
+
+        const prog = Math.max(0, Math.min(1, (t - state.hStart) / Math.max(0.1, state.hEnd - state.hStart)));
+        const shown = state.hText.trim().slice(0, Math.floor(state.hText.trim().length * prog));
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `700 ${17 * s}px ${fontFam}`;
+        drawWrappedText(ctx, shown, 26 * s, wy + 14 * s, W - 52 * s, 25 * s, s, prog > 0 && prog < 1);
+      } else if (state.pt) {
+        const pt = state.pt;
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = pt.isT1 ? "#b45309" : "#0284c7";
+        drawRoundRect(ctx, W / 2 - 60 * s, 126 * s, 120 * s, 30 * s, 15 * s);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${13 * s}px ${fontFam}`;
+        ctx.fillText(pt.isT1 ? t1 : t2, W / 2, 141 * s);
+
+        const fx = (W - 245 * s) / 2, fy = 168 * s, fw = 245 * s, fh = 215 * s;
+        ctx.fillStyle = "#ffffff";
+        drawRoundRect(ctx, fx, fy, fw, fh, 16 * s); ctx.fill();
+        const imgProg = Math.max(0, Math.min(1, (t - pt.s) / 1.1));
+        drawImageCoverClipped(ctx, pt.isT1 ? img1Obj : img2Obj, fx, fy, fw, fh, imgProg, revealDir, 16 * s);
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 4 * s;
+        drawRoundRect(ctx, fx, fy, fw, fh, 16 * s); ctx.stroke();
+
+        const wy = 402 * s, wh = 120 * s;
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        drawRoundRect(ctx, 18 * s, wy, W - 36 * s, wh, 12 * s); ctx.fill();
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 2 * s;
+        ctx.stroke();
+
+        const prog = Math.max(0, Math.min(1, (t - pt.s) / Math.max(0.1, pt.e - pt.s)));
+        const shown = pt.txt.trim().slice(0, Math.floor(pt.txt.trim().length * prog));
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `700 ${17 * s}px ${fontFam}`;
+        drawWrappedText(ctx, shown, 30 * s, wy + 14 * s, W - 60 * s, 25 * s, s, prog > 0 && prog < 1);
+      }
+
+      // Footer with Red YouTube Logo
+      ctx.fillStyle = "rgba(255,255,255,0.96)";
+      ctx.fillRect(0, H - 40 * s, W, 40 * s);
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.12)";
+      ctx.lineWidth = 1.5 * s;
+      ctx.beginPath();
+      ctx.moveTo(0, H - 40 * s); ctx.lineTo(W, H - 40 * s);
+      ctx.stroke();
+
+      ctx.font = `800 ${14 * s}px ${fontFam}`;
+      const label = "Gyan Wali Baaten";
+      const textW = ctx.measureText(label).width;
+      const iconW = 24 * s, iconH = 16 * s, gap = 7 * s;
+      const startX = (W - (iconW + gap + textW)) / 2;
+      const centerY = H - 20 * s;
+
+      ctx.fillStyle = "#ff0000";
+      drawRoundRect(ctx, startX, centerY - iconH / 2, iconW, iconH, 4 * s);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(startX + 9.5 * s, centerY - 4.2 * s);
+      ctx.lineTo(startX + 9.5 * s, centerY + 4.2 * s);
+      ctx.lineTo(startX + 16.5 * s, centerY);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#334155";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, startX + iconW + gap, centerY);
+
+      ctx.restore();
+    }
+
+    function getAudioTracksForExport() {
+      if (!audio.src) return [];
+      try {
+        if (!exportAudioCtx) {
+          exportAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = exportAudioCtx.createMediaElementSource(audio);
+          exportAudioDest = exportAudioCtx.createMediaStreamDestination();
+          source.connect(exportAudioDest);
+          source.connect(exportAudioCtx.destination);
+        }
+        if (exportAudioCtx.state === "suspended") exportAudioCtx.resume();
+        return exportAudioDest.stream.getAudioTracks();
+      } catch (e) {
+        if (audio.captureStream) return audio.captureStream().getAudioTracks();
+        return [];
+      }
+    }
+
+    async function directDownloadVideo() {
+      pauseVideo();
+      refreshDuration();
+      const [W, H] = document.getElementById("exportRes").value.split("x").map(Number);
+      const canvas = document.getElementById("exportCanvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const status = document.getElementById("exportStatus");
+      const dlBtn = document.getElementById("dlBtn");
+
+      isExporting = true;
+      dlBtn.disabled = true;
+      status.innerText = "Preparing fast MP4 export...";
+
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+      drawFrameToCanvas(ctx, W, H, 0);
+
+      // 24 FPS fast & smooth hota hai
+      const videoStream = canvas.captureStream(24);
+      const audioTracks = getAudioTracksForExport();
+      const stream = new MediaStream([...videoStream.getVideoTracks(), ...audioTracks]);
+
+      // MP4 (H.264) ko sabse pehle check karo
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+        { mime: "video/mp4;codecs=avc1", ext: "mp4" },
+        { mime: "video/mp4", ext: "mp4" },
+        { mime: "video/webm;codecs=vp8,opus", ext: "webm" },
+        { mime: "video/webm", ext: "webm" }
+      ];
+      let chosen = candidates.find(c => MediaRecorder.isTypeSupported(c.mime)) || { mime: "video/webm", ext: "webm" };
+
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, {
+        mimeType: chosen.mime,
+        videoBitsPerSecond: W >= 1080 ? 5000000 : 3000000
+      });
+
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: chosen.mime });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `gyan-wali-baaten-${H}p.${chosen.ext}`;
+        a.click();
+        status.innerText = `✅ Downloaded (${H}p .${chosen.ext})`;
+        dlBtn.disabled = false;
+        isExporting = false;
+      };
+
+      let startMs = performance.now();
+      if (audio.src) {
+        audio.currentTime = 0;
+        await audio.play().catch(() => {});
+      }
+      recorder.start(250);
+
+      function exportStep(now) {
+        const t = (audio.src && !audio.paused && !audio.ended)
+          ? audio.currentTime
+          : (now - startMs) / 1000;
+
+        if (t >= totalDurationSec || (audio.src && audio.ended)) {
+          drawFrameToCanvas(ctx, W, H, totalDurationSec);
+          audio.pause();
+          setTimeout(() => recorder.stop(), 100);
+          return;
+        }
+
+        // Sirf Canvas draw karo (preview skip karne se speed tez hoti hai)
+        drawFrameToCanvas(ctx, W, H, t);
+        const pct = Math.min(100, Math.round((t / totalDurationSec) * 100));
+        status.innerText = `Exporting .${chosen.ext} ... ${pct}%`;
+        requestAnimationFrame(exportStep);
+      }
+
+      requestAnimationFrame(exportStep);
+    }
+
+    refreshDuration();
+    renderAtTime(0);
+  </script>
+
+</body>
+</html>
