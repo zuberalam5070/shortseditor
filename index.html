@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <title>Gyan Wali Baaten - Direct Export Shorts Studio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Mukta:wght@600;800&family=Noto+Sans+Devanagari:wght@600;800&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
+  <!-- 24 Google Fonts: Hindi, English & Urdu -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@700&family=Gulzar&family=Hind:wght@500;700&family=Inter:wght@600;800&family=Kalam:wght@700&family=Lateef:wght@600;700&family=Merriweather:wght@700&family=Montserrat:wght@600;800&family=Mukta:wght@600;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Devanagari:wght@600;800&family=Nunito:wght@700;800&family=Oswald:wght@600;700&family=Patrick+Hand&family=Playfair+Display:wght@700&family=Poppins:wght@600;800&family=Roboto:wght@500;700&family=Rozha+One&family=Teko:wght@600;700&family=Tiro+Devanagari+Hindi&family=Vesper+Libre:wght@700&family=Yatra+One&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -40,13 +41,30 @@
       transition: background 0.3s ease;
     }
 
-    /* Backgrounds */
-    .bg-sky { background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 50%, #e0f2fe 100%); color: #0f172a; }
-    .bg-dark { background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); color: #f8fafc; }
-    .bg-paper { background: linear-gradient(180deg, #fefce8 0%, #fef9c3 55%, #fefce8 100%); color: #422006; }
-    .bg-mint { background: linear-gradient(180deg, #dcfce7 0%, #f0fdf4 50%, #dcfce7 100%); color: #064e3b; }
-    .bg-sunset { background: linear-gradient(180deg, #ffedd5 0%, #fff7ed 50%, #fee2e2 100%); color: #7c2d12; }
-    .bg-royal { background: linear-gradient(180deg, #3b0764 0%, #581c87 55%, #1e1b4b 100%); color: #f3e8ff; }
+    /* Texture overlay for textured backgrounds */
+    .shorts-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .shorts-frame.tex-dots::before {
+      background-image: radial-gradient(rgba(15,23,42,0.12) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+    }
+    .shorts-frame.tex-grid::before {
+      background-image: linear-gradient(rgba(15,23,42,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(15,23,42,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .shorts-frame.tex-lines::before {
+      background-image: repeating-linear-gradient(transparent, transparent 23px, rgba(15,23,42,0.08) 24px);
+    }
+    .shorts-frame.tex-dark-dots::before {
+      background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
 
     .header {
       margin-top: 38px;
@@ -60,9 +78,10 @@
       border-bottom: 2px solid rgba(15, 23, 42, 0.14);
       z-index: 5;
     }
-    .bg-dark .header, .bg-royal .header {
+    .shorts-frame.is-dark .header {
       background: rgba(15, 23, 42, 0.85);
       color: #f8fafc;
+      border-color: rgba(255,255,255,0.15);
     }
 
     .stage {
@@ -72,6 +91,7 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
+      z-index: 3;
     }
 
     /* HOOK SCENE */
@@ -115,6 +135,7 @@
       font-weight: 700;
       line-height: 1.5;
       text-align: left;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
     }
 
     /* FOCUS SCENE */
@@ -260,6 +281,7 @@
     }
     .editor-panel h2 { margin: 0 0 4px; font-size: 18px; color: #38bdf8; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: end; }
     label { font-size: 11px; color: #cbd5e1; font-weight: 600; }
     input[type="text"], input[type="number"], textarea, select, input[type="file"] {
       width: 100%;
@@ -269,6 +291,16 @@
       background: #0f172a;
       color: #f8fafc;
       font-size: 12px;
+      margin-top: 2px;
+    }
+    input[type="color"] {
+      width: 100%;
+      height: 30px;
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      cursor: pointer;
       margin-top: 2px;
     }
     textarea { resize: vertical; min-height: 36px; }
@@ -281,13 +313,32 @@
     .btn-dl:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .hint { font-size: 11px; color: #94a3b8; margin: 0; }
+    .custom-bg-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #38bdf8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .check-inline input { width: auto; margin: 0; }
   </style>
 </head>
 <body>
 
   <!-- LEFT COLUMN: PREVIEW + TIMELINE -->
   <div class="left-col">
-    <div class="shorts-frame bg-sky" id="shortsFrame">
+    <div class="shorts-frame" id="shortsFrame">
       <div class="header" id="topHeader">दोनों में क्या अंतर होता हैं? 🤔</div>
 
       <div class="stage">
@@ -350,30 +401,49 @@
 
     <div class="row-2">
       <div>
-        <label>Background Theme</label>
-        <select id="bgSelect" onchange="document.getElementById('shortsFrame').className='shorts-frame '+this.value">
-          <option value="bg-sky">Light Sky</option>
-          <option value="bg-paper">Warm Paper</option>
-          <option value="bg-mint">Mint Fresh</option>
-          <option value="bg-sunset">Sunset Glow</option>
-          <option value="bg-dark">Dark Neon</option>
-          <option value="bg-royal">Royal Purple</option>
-        </select>
+        <label>Background & Texture (26 Themes)</label>
+        <select id="bgSelect" onchange="usePresetTheme()"></select>
       </div>
       <div>
-        <label>Devanagari Font Style</label>
-        <select id="fontSelect" onchange="document.getElementById('shortsFrame').style.fontFamily=this.value">
-          <option value="'Noto Sans Devanagari', sans-serif">Noto Sans Devanagari</option>
-          <option value="'Kalam', cursive">Kalam (Handwriting)</option>
-          <option value="'Yatra One', system-ui">Yatra One (Bold Stylish)</option>
-          <option value="'Tiro Devanagari Hindi', serif">Tiro Devanagari (Classic)</option>
-          <option value="'Mukta', sans-serif">Mukta (Clean Shorts)</option>
-          <option value="'Rozha One', serif">Rozha One (Headline)</option>
-        </select>
+        <label>Font Style (24 Hindi/Eng/Urdu)</label>
+        <select id="fontSelect" onchange="applyFont()"></select>
       </div>
     </div>
 
+    <!-- Custom Background Color Picker -->
+    <div class="custom-bg-card">
+      <label class="check-inline">
+        <input type="checkbox" id="useCustomBg" onchange="applyTheme()">
+        Use Custom Background Colors
+      </label>
+      <div class="row-3">
+        <div>
+          <label>Top Color</label>
+          <input type="color" id="customC1" value="#e0f2fe" oninput="enableCustomBg()">
+        </div>
+        <div>
+          <label>Bottom Color</label>
+          <input type="color" id="customC2" value="#ffffff" oninput="enableCustomBg()">
+        </div>
+        <div>
+          <label>Texture</label>
+          <select id="customTex" onchange="enableCustomBg()">
+            <option value="">None</option>
+            <option value="dots">Dots</option>
+            <option value="grid">Grid</option>
+            <option value="lines">Lines</option>
+            <option value="dark-dots">Dark Dots</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Writing Box Border Styles (12 options) -->
     <div class="row-2">
+      <div>
+        <label>Writing Box Border Style (12)</label>
+        <select id="borderSelect" onchange="applyBorderStyle()"></select>
+      </div>
       <div>
         <label>Single Photo Reveal Style</label>
         <select id="revealDir">
@@ -381,21 +451,22 @@
           <option value="ttb">Up to Down (↓)</option>
         </select>
       </div>
-      <div>
-        <label>Subscribe Outro (Last Secs)</label>
-        <input type="number" id="outroDur" value="3" min="1" max="10" step="0.5" onchange="refreshDuration()">
-      </div>
     </div>
 
     <div class="row-2">
       <div>
-        <label>Voiceover Audio (.mp3 / .wav)</label>
-        <input type="file" accept="audio/*" onchange="loadAudio(this)">
+        <label>Subscribe Outro (Last Secs)</label>
+        <input type="number" id="outroDur" value="3" min="1" max="10" step="0.5" onchange="refreshDuration()">
       </div>
       <div>
         <label>Custom Hand PNG (optional)</label>
         <input type="file" accept="image/*" onchange="loadHandImg(this)">
       </div>
+    </div>
+
+    <div>
+      <label>Voiceover Audio (.mp3 / .wav)</label>
+      <input type="file" accept="audio/*" onchange="loadAudio(this)">
     </div>
 
     <div class="row-2">
@@ -432,14 +503,147 @@
   <audio id="voiceAudio" crossorigin="anonymous"></audio>
 
   <script>
-    const THEMES = {
-      "bg-sky":    { c1: "#e0f2fe", c2: "#ffffff", c3: "#e0f2fe", text: "#0f172a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#0f172a" },
-      "bg-dark":   { c1: "#0f172a", c2: "#1e293b", c3: "#0f172a", text: "#f8fafc", hdrBg: "rgba(15,23,42,0.85)", hdrText: "#f8fafc" },
-      "bg-paper":  { c1: "#fefce8", c2: "#fef9c3", c3: "#fefce8", text: "#422006", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#422006" },
-      "bg-mint":   { c1: "#dcfce7", c2: "#f0fdf4", c3: "#dcfce7", text: "#064e3b", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#064e3b" },
-      "bg-sunset": { c1: "#ffedd5", c2: "#fff7ed", c3: "#fee2e2", text: "#7c2d12", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#7c2d12" },
-      "bg-royal":  { c1: "#3b0764", c2: "#581c87", c3: "#1e1b4b", text: "#f3e8ff", hdrBg: "rgba(15,23,42,0.85)", hdrText: "#f8fafc" }
-    };
+    // 26 Colored & Textured Backgrounds
+    const THEMES = [
+      { n: "1. Light Sky (Clean)", c1: "#e0f2fe", c2: "#ffffff", c3: "#e0f2fe", text: "#0f172a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#0f172a", dark: false, tex: "" },
+      { n: "2. Editorial Cream (Dots)", c1: "#faf6ec", c2: "#f5efe0", c3: "#faf6ec", text: "#1e293b", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#0f172a", dark: false, tex: "dots" },
+      { n: "3. Graph Paper (Grid)", c1: "#f8fafc", c2: "#f1f5f9", c3: "#f8fafc", text: "#0f172a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#0f172a", dark: false, tex: "grid" },
+      { n: "4. Notebook Lines", c1: "#fefce8", c2: "#fef9c3", c3: "#fefce8", text: "#422006", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#422006", dark: false, tex: "lines" },
+      { n: "5. Mint Fresh", c1: "#dcfce7", c2: "#f0fdf4", c3: "#dcfce7", text: "#064e3b", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#064e3b", dark: false, tex: "" },
+      { n: "6. Mint Dots Texture", c1: "#d1fae5", c2: "#ecfdf5", c3: "#d1fae5", text: "#064e3b", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#064e3b", dark: false, tex: "dots" },
+      { n: "7. Sunset Glow", c1: "#ffedd5", c2: "#fff7ed", c3: "#fee2e2", text: "#7c2d12", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#7c2d12", dark: false, tex: "" },
+      { n: "8. Soft Lavender (Dots)", c1: "#f3e8ff", c2: "#faf5ff", c3: "#e9d5ff", text: "#3b0764", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#3b0764", dark: false, tex: "dots" },
+      { n: "9. Rose Pastel", c1: "#ffe4e6", c2: "#fff1f2", c3: "#ffe4e6", text: "#881337", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#881337", dark: false, tex: "" },
+      { n: "10. Warm Sand (Grid)", c1: "#f5f5dc", c2: "#fafaf0", c3: "#f5f5dc", text: "#3e2723", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#3e2723", dark: false, tex: "grid" },
+      { n: "11. Teal Breeze", c1: "#ccfbf1", c2: "#f0fdfa", c3: "#99f6e4", text: "#134e4a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#134e4a", dark: false, tex: "" },
+      { n: "12. Indigo Mist", c1: "#e0e7ff", c2: "#eef2ff", c3: "#c7d2fe", text: "#1e1b4b", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#1e1b4b", dark: false, tex: "grid" },
+      { n: "13. Lemon Pop", c1: "#fef9c3", c2: "#fefce8", c3: "#fde047", text: "#713f12", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#713f12", dark: false, tex: "" },
+      { n: "14. Peach Paper (Lines)", c1: "#ffedd5", c2: "#fff7ed", c3: "#fed7aa", text: "#7c2d12", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#7c2d12", dark: false, tex: "lines" },
+      { n: "15. Cyan Clean", c1: "#cffafe", c2: "#ecfeff", c3: "#a5f3fc", text: "#164e63", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#164e63", dark: false, tex: "" },
+      { n: "16. Cool Slate (Grid)", c1: "#e2e8f0", c2: "#f1f5f9", c3: "#cbd5e1", text: "#0f172a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#0f172a", dark: false, tex: "grid" },
+      { n: "17. Blue Steel", c1: "#dbeafe", c2: "#eff6ff", c3: "#bfdbfe", text: "#1e3a8a", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#1e3a8a", dark: false, tex: "dots" },
+      { n: "18. Amber Warmth", c1: "#fef3c7", c2: "#fffbeb", c3: "#fde68a", text: "#78350f", hdrBg: "rgba(255,255,255,0.94)", hdrText: "#78350f", dark: false, tex: "" },
+      { n: "19. Dark Neon (Dots)", c1: "#0f172a", c2: "#1e293b", c3: "#0f172a", text: "#f8fafc", hdrBg: "rgba(15,23,42,0.85)", hdrText: "#f8fafc", dark: true, tex: "dark-dots" },
+      { n: "20. Royal Purple", c1: "#3b0764", c2: "#581c87", c3: "#1e1b4b", text: "#f3e8ff", hdrBg: "rgba(15,23,42,0.85)", hdrText: "#f8fafc", dark: true, tex: "dark-dots" },
+      { n: "21. Chalkboard Green", c1: "#14532d", c2: "#166534", c3: "#052e16", text: "#f0fdf4", hdrBg: "rgba(5,46,22,0.85)", hdrText: "#f0fdf4", dark: true, tex: "" },
+      { n: "22. Midnight Ocean", c1: "#082f49", c2: "#0c4a6e", c3: "#020617", text: "#e0f2fe", hdrBg: "rgba(2,6,23,0.85)", hdrText: "#e0f2fe", dark: true, tex: "dark-dots" },
+      { n: "23. Charcoal Gold", c1: "#18181b", c2: "#27272a", c3: "#09090b", text: "#fef08a", hdrBg: "rgba(9,9,11,0.85)", hdrText: "#fef08a", dark: true, tex: "" },
+      { n: "24. Crimson Dark", c1: "#450a0a", c2: "#7f1d1d", c3: "#1c0505", text: "#fef2f2", hdrBg: "rgba(28,5,5,0.85)", hdrText: "#fef2f2", dark: true, tex: "dark-dots" },
+      { n: "25. Emerald Deep", c1: "#064e3b", c2: "#065f46", c3: "#022c22", text: "#d1fae5", hdrBg: "rgba(2,44,34,0.85)", hdrText: "#d1fae5", dark: true, tex: "" },
+      { n: "26. Deep Teal Dark", c1: "#042f2e", c2: "#115e59", c3: "#021f1e", text: "#ccfbf1", hdrBg: "rgba(2,31,30,0.85)", hdrText: "#ccfbf1", dark: true, tex: "dark-dots" }
+    ];
+
+    // 12 Writing Box Border Styles
+    const BORDERS = [
+      { n: "1. Solid Blue", color: "#0284c7", width: 2, type: "solid", css: "2px solid #0284c7", shadow: "none" },
+      { n: "2. Solid Teal", color: "#0f766e", width: 2.5, type: "solid", css: "2.5px solid #0f766e", shadow: "none" },
+      { n: "3. Solid Gold", color: "#d97706", width: 2.5, type: "solid", css: "2.5px solid #d97706", shadow: "none" },
+      { n: "4. Solid Crimson", color: "#dc2626", width: 2.5, type: "solid", css: "2.5px solid #dc2626", shadow: "none" },
+      { n: "5. Thick Navy Frame", color: "#0f172a", width: 4, type: "solid", css: "4px solid #0f172a", shadow: "none" },
+      { n: "6. Dashed Teal", color: "#0f766e", width: 2.5, type: "dashed", css: "2.5px dashed #0f766e", shadow: "none" },
+      { n: "7. Dashed Orange", color: "#ea580c", width: 2.5, type: "dashed", css: "2.5px dashed #ea580c", shadow: "none" },
+      { n: "8. Dotted Indigo", color: "#4f46e5", width: 3, type: "dotted", css: "3px dotted #4f46e5", shadow: "none" },
+      { n: "9. Double Emerald", color: "#059669", width: 4, type: "double", css: "4px double #059669", shadow: "none" },
+      { n: "10. Left Accent Bar", color: "#0284c7", width: 6, type: "left-bar", css: "1px solid rgba(15,23,42,0.12); border-left: 6px solid #0284c7", shadow: "none" },
+      { n: "11. Top Accent Bar", color: "#e11d48", width: 6, type: "top-bar", css: "1px solid rgba(15,23,42,0.12); border-top: 6px solid #e11d48", shadow: "none" },
+      { n: "12. Neon Cyan Glow", color: "#06b6d4", width: 2.5, type: "glow", css: "2.5px solid #06b6d4", shadow: "0 0 14px rgba(6,182,212,0.55)" }
+    ];
+
+    // 24 Fonts (Hindi, English, Urdu)
+    const FONTS = [
+      { n: "Hindi: Noto Sans Devanagari", v: "'Noto Sans Devanagari', sans-serif" },
+      { n: "Hindi: Kalam (Handwriting)", v: "'Kalam', cursive" },
+      { n: "Hindi: Mukta (Clean)", v: "'Mukta', sans-serif" },
+      { n: "Hindi: Hind", v: "'Hind', sans-serif" },
+      { n: "Hindi: Baloo 2 (Bold)", v: "'Baloo 2', cursive" },
+      { n: "Hindi: Yatra One (Stylish)", v: "'Yatra One', system-ui" },
+      { n: "Hindi: Rozha One (Headline)", v: "'Rozha One', serif" },
+      { n: "Hindi: Tiro Devanagari", v: "'Tiro Devanagari Hindi', serif" },
+      { n: "Hindi: Vesper Libre", v: "'Vesper Libre', serif" },
+      { n: "Hindi: Teko (Tall)", v: "'Teko', sans-serif" },
+      { n: "Urdu: Noto Nastaliq Urdu", v: "'Noto Nastaliq Urdu', serif" },
+      { n: "Urdu: Gulzar (Calligraphy)", v: "'Gulzar', serif" },
+      { n: "Urdu: Lateef", v: "'Lateef', serif" },
+      { n: "Urdu: Noto Sans Arabic/Urdu", v: "'Noto Sans Arabic', sans-serif" },
+      { n: "Eng: Inter (Modern)", v: "'Inter', sans-serif" },
+      { n: "Eng: Poppins", v: "'Poppins', sans-serif" },
+      { n: "Eng: Montserrat", v: "'Montserrat', sans-serif" },
+      { n: "Eng: Roboto", v: "'Roboto', sans-serif" },
+      { n: "Eng: Nunito (Soft)", v: "'Nunito', sans-serif" },
+      { n: "Eng: Oswald (Bold)", v: "'Oswald', sans-serif" },
+      { n: "Eng: Merriweather (Serif)", v: "'Merriweather', serif" },
+      { n: "Eng: Playfair Display", v: "'Playfair Display', serif" },
+      { n: "Eng: Caveat (Hand)", v: "'Caveat', cursive" },
+      { n: "Eng: Patrick Hand (Notes)", v: "'Patrick Hand', cursive" }
+    ];
+
+    const bgSelect = document.getElementById("bgSelect");
+    THEMES.forEach((t, i) => bgSelect.innerHTML += `<option value="${i}">${t.n}</option>`);
+    const fontSelect = document.getElementById("fontSelect");
+    FONTS.forEach((f, i) => fontSelect.innerHTML += `<option value="${i}">${f.n}</option>`);
+    const borderSelect = document.getElementById("borderSelect");
+    BORDERS.forEach((b, i) => borderSelect.innerHTML += `<option value="${i}">${b.n}</option>`);
+
+    function isColorDark(hex) {
+      const c = hex.replace("#", "");
+      const r = parseInt(c.substr(0, 2), 16);
+      const g = parseInt(c.substr(2, 2), 16);
+      const b = parseInt(c.substr(4, 2), 16);
+      return (r * 0.299 + g * 0.587 + b * 0.114) < 128;
+    }
+
+    function getActiveTheme() {
+      const useCustom = document.getElementById("useCustomBg").checked;
+      if (useCustom) {
+        const c1 = document.getElementById("customC1").value;
+        const c2 = document.getElementById("customC2").value;
+        const tex = document.getElementById("customTex").value;
+        const dark = isColorDark(c1);
+        return {
+          c1, c2, c3: c1,
+          text: dark ? "#f8fafc" : "#0f172a",
+          hdrBg: dark ? "rgba(15,23,42,0.85)" : "rgba(255,255,255,0.94)",
+          hdrText: dark ? "#f8fafc" : "#0f172a",
+          dark, tex
+        };
+      }
+      return THEMES[bgSelect.value] || THEMES[0];
+    }
+
+    function usePresetTheme() {
+      document.getElementById("useCustomBg").checked = false;
+      applyTheme();
+    }
+
+    function enableCustomBg() {
+      document.getElementById("useCustomBg").checked = true;
+      applyTheme();
+    }
+
+    function applyTheme() {
+      const th = getActiveTheme();
+      const frame = document.getElementById("shortsFrame");
+      frame.style.background = `linear-gradient(180deg, ${th.c1} 0%, ${th.c2} 50%, ${th.c3} 100%)`;
+      frame.style.color = th.text;
+      frame.className = "shorts-frame" + (th.dark ? " is-dark" : "") + (th.tex ? ` tex-${th.tex}` : "");
+      renderAtTime(currentTimeSec);
+    }
+
+    function applyFont() {
+      const fn = FONTS[fontSelect.value] || FONTS[0];
+      document.getElementById("shortsFrame").style.fontFamily = fn.v;
+    }
+
+    function applyBorderStyle() {
+      const b = BORDERS[borderSelect.value] || BORDERS[0];
+      document.querySelectorAll(".write-area").forEach(el => {
+        el.style.border = "";
+        el.style.borderLeft = "";
+        el.style.borderTop = "";
+        el.style.cssText += `; border: ${b.css}; box-shadow: ${b.shadow};`;
+      });
+      renderAtTime(currentTimeSec);
+    }
 
     const defaultHandSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
       <polygon points="4,4 16,9 9,18" fill="#111827"/>
@@ -729,6 +933,76 @@
       ctx.closePath();
     }
 
+    function drawWriteBoxBorder(ctx, x, y, w, h, r, s, borderObj) {
+      ctx.save();
+      drawRoundRect(ctx, x, y, w, h, r);
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      if (borderObj.type === "glow") {
+        ctx.shadowColor = borderObj.color;
+        ctx.shadowBlur = 14 * s;
+      }
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      if (borderObj.type === "left-bar") {
+        ctx.strokeStyle = "rgba(15,23,42,0.12)";
+        ctx.lineWidth = 1.5 * s;
+        ctx.stroke();
+        drawRoundRect(ctx, x, y, w, h, r);
+        ctx.clip();
+        ctx.fillStyle = borderObj.color;
+        ctx.fillRect(x, y, 7 * s, h);
+      } else if (borderObj.type === "top-bar") {
+        ctx.strokeStyle = "rgba(15,23,42,0.12)";
+        ctx.lineWidth = 1.5 * s;
+        ctx.stroke();
+        drawRoundRect(ctx, x, y, w, h, r);
+        ctx.clip();
+        ctx.fillStyle = borderObj.color;
+        ctx.fillRect(x, y, w, 7 * s);
+      } else if (borderObj.type === "double") {
+        ctx.strokeStyle = borderObj.color;
+        ctx.lineWidth = 2 * s;
+        ctx.stroke();
+        drawRoundRect(ctx, x + 4.5 * s, y + 4.5 * s, w - 9 * s, h - 9 * s, Math.max(2, r - 3 * s));
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = borderObj.color;
+        ctx.lineWidth = borderObj.width * s;
+        if (borderObj.type === "dashed") ctx.setLineDash([8 * s, 6 * s]);
+        else if (borderObj.type === "dotted") ctx.setLineDash([2.5 * s, 5 * s]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawCanvasTexture(ctx, W, H, s, tex) {
+      if (!tex) return;
+      ctx.save();
+      if (tex === "dots" || tex === "dark-dots") {
+        ctx.fillStyle = tex === "dark-dots" ? "rgba(255,255,255,0.14)" : "rgba(15,23,42,0.12)";
+        const step = 16 * s;
+        for (let y = step / 2; y < H; y += step) {
+          for (let x = step / 2; x < W; x += step) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.2 * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      } else if (tex === "grid") {
+        ctx.strokeStyle = "rgba(15,23,42,0.06)";
+        ctx.lineWidth = 1 * s;
+        const step = 20 * s;
+        for (let x = 0; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y < H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      } else if (tex === "lines") {
+        ctx.strokeStyle = "rgba(15,23,42,0.08)";
+        ctx.lineWidth = 1 * s;
+        for (let y = 24 * s; y < H; y += 24 * s) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      }
+      ctx.restore();
+    }
+
     function drawImageCoverClipped(ctx, img, x, y, w, h, prog, dir, r = 12) {
       if (!img || !img.complete || img.naturalWidth === 0 || prog <= 0) return;
       ctx.save();
@@ -791,8 +1065,9 @@
 
     function drawFrameToCanvas(ctx, W, H, t) {
       const s = W / 360;
-      const theme = THEMES[document.getElementById("bgSelect").value] || THEMES["bg-sky"];
-      const fontFam = document.getElementById("fontSelect").value;
+      const theme = getActiveTheme();
+      const borderObj = BORDERS[borderSelect.value] || BORDERS[0];
+      const fontFam = (FONTS[fontSelect.value] || FONTS[0]).v;
       const t1 = document.getElementById("t1Name").value;
       const t2 = document.getElementById("t2Name").value;
       const heading = document.getElementById("headingInput").value;
@@ -810,10 +1085,13 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Header (solid color + borders)
+      // Texture Overlay
+      drawCanvasTexture(ctx, W, H, s, theme.tex);
+
+      // Header
       ctx.fillStyle = theme.hdrBg;
       ctx.fillRect(0, 38 * s, W, 52 * s);
-      ctx.strokeStyle = "rgba(15, 23, 42, 0.14)";
+      ctx.strokeStyle = theme.dark ? "rgba(255,255,255,0.15)" : "rgba(15, 23, 42, 0.14)";
       ctx.lineWidth = 2 * s;
       ctx.beginPath();
       ctx.moveTo(0, 38 * s); ctx.lineTo(W, 38 * s);
@@ -882,11 +1160,7 @@
         drawRoundRect(ctx, 186 * s, by, boxW, boxH, 12 * s); ctx.stroke();
 
         const wy = 368 * s, wh = 100 * s;
-        ctx.fillStyle = "rgba(255,255,255,0.92)";
-        drawRoundRect(ctx, 14 * s, wy, W - 28 * s, wh, 12 * s); ctx.fill();
-        ctx.strokeStyle = "#0284c7";
-        ctx.lineWidth = 2 * s;
-        ctx.stroke();
+        drawWriteBoxBorder(ctx, 14 * s, wy, W - 28 * s, wh, 12 * s, s, borderObj);
 
         const prog = Math.max(0, Math.min(1, (t - state.hStart) / Math.max(0.1, state.hEnd - state.hStart)));
         const shown = state.hText.trim().slice(0, Math.floor(state.hText.trim().length * prog));
@@ -917,11 +1191,7 @@
         drawRoundRect(ctx, fx, fy, fw, fh, 16 * s); ctx.stroke();
 
         const wy = 402 * s, wh = 120 * s;
-        ctx.fillStyle = "rgba(255,255,255,0.92)";
-        drawRoundRect(ctx, 18 * s, wy, W - 36 * s, wh, 12 * s); ctx.fill();
-        ctx.strokeStyle = "#0284c7";
-        ctx.lineWidth = 2 * s;
-        ctx.stroke();
+        drawWriteBoxBorder(ctx, 18 * s, wy, W - 36 * s, wh, 12 * s, s, borderObj);
 
         const prog = Math.max(0, Math.min(1, (t - pt.s) / Math.max(0.1, pt.e - pt.s)));
         const shown = pt.txt.trim().slice(0, Math.floor(pt.txt.trim().length * prog));
@@ -1005,12 +1275,10 @@
 
       drawFrameToCanvas(ctx, W, H, 0);
 
-      // 24 FPS fast & smooth hota hai
       const videoStream = canvas.captureStream(24);
       const audioTracks = getAudioTracksForExport();
       const stream = new MediaStream([...videoStream.getVideoTracks(), ...audioTracks]);
 
-      // MP4 (H.264) ko sabse pehle check karo
       const candidates = [
         { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
         { mime: "video/mp4;codecs=avc1", ext: "mp4" },
@@ -1057,7 +1325,6 @@
           return;
         }
 
-        // Sirf Canvas draw karo (preview skip karne se speed tez hoti hai)
         drawFrameToCanvas(ctx, W, H, t);
         const pct = Math.min(100, Math.round((t / totalDurationSec) * 100));
         status.innerText = `Exporting .${chosen.ext} ... ${pct}%`;
@@ -1067,6 +1334,9 @@
       requestAnimationFrame(exportStep);
     }
 
+    applyTheme();
+    applyFont();
+    applyBorderStyle();
     refreshDuration();
     renderAtTime(0);
   </script>
